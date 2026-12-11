@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Employee Onboarding</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside id="sidebar"></aside>
+  <main class="app-main">
+    <header id="topbar"></header>
+    <div class="container-fluid p-3 p-lg-4">
+
+<div class="row g-3 mb-3">
+<div class="col-6 col-md-4 col-xl"><div class="card stat-card h-100"><div class="card-body d-flex justify-content-between">
+  <div><div class="stat-value" id="stTotal">–</div><div class="stat-label">Total employees</div></div>
+  <div class="stat-icon bg-primary-subtle text-primary"><i class="bi bi-people"></i></div></div></div></div>
+<div class="col-6 col-md-4 col-xl"><div class="card stat-card h-100"><div class="card-body d-flex justify-content-between">
+  <div><div class="stat-value" id="stActive">–</div><div class="stat-label">Active employees</div></div>
+  <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-person-check"></i></div></div></div></div>
+<div class="col-6 col-md-4 col-xl"><div class="card stat-card h-100"><div class="card-body d-flex justify-content-between">
+  <div><div class="stat-value" id="stNew">–</div><div class="stat-label">Onboarded (last 30 days)</div></div>
+  <div class="stat-icon bg-info-subtle text-info"><i class="bi bi-stars"></i></div></div></div></div>
+<div class="col-6 col-md-4 col-xl"><div class="card stat-card h-100"><div class="card-body d-flex justify-content-between">
+  <div><div class="stat-value" id="stPending">–</div><div class="stat-label">Pending onboarding</div></div>
+  <div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-hourglass-split"></i></div></div></div></div>
+<div class="col-6 col-md-4 col-xl"><div class="card stat-card h-100"><div class="card-body d-flex justify-content-between">
+  <div><div class="stat-value" id="stDocs">–</div><div class="stat-label">Documents to verify</div></div>
+  <div class="stat-icon bg-danger-subtle text-danger"><i class="bi bi-file-earmark-check"></i></div></div></div></div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-7"><div class="card h-100"><div class="card-header">Department-wise employees</div><div class="card-body" id="deptBars"></div></div></div>
+  <div class="col-lg-5"><div class="card h-100"><div class="card-header">Employee distribution</div><div class="card-body">
+    <div id="typeBars"></div>
+    <hr><div class="small text-muted mb-1">Onboarding completion rate (active employees)</div><div id="rateBar"></div>
+  </div></div></div>
+</div>
+<div class="card"><div class="card-header d-flex justify-content-between align-items-center">Recently registered employees
+  <a class="btn btn-sm btn-primary" href="/employee-form.html"><i class="bi bi-person-plus"></i> Register employee</a></div>
+  <div class="card-body p-0"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+    <thead class="table-light"><tr><th>Employee ID</th><th>Name</th><th>Department</th><th>Joined</th><th>Onboarding</th></tr></thead>
+    <tbody id="recentBody"></tbody></table></div></div></div>
+
+    </div>
+  </main>
+</div>
+<div id="toasts" class="toast-container position-fixed top-0 end-0 p-3"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script type="module" src="/js/pages/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports · Employee Onboarding</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside id="sidebar"></aside>
+  <main class="app-main">
+    <header id="topbar"></header>
+    <div class="container-fluid p-3 p-lg-4">
+
+<div class="card mb-3"><div class="card-header">Employee directory report</div><div class="card-body">
+<form id="repForm" class="row g-2 align-items-end mb-3">
+  <div class="col-md-3"><label class="form-label small" for="r_q">Name or employee ID</label><input class="form-control" id="r_q" name="q"></div>
+  <div class="col-md-2" id="r_deptCol"><label class="form-label small" for="r_dept">Department</label><select class="form-select" id="r_dept" name="departmentId"><option value="">All</option></select></div>
+  <div class="col-md-2"><label class="form-label small" for="r_status">Status</label><select class="form-select" id="r_status" name="status"><option value="">All</option><option>ACTIVE</option><option>INACTIVE</option></select></div>
+  <div class="col-md-2"><label class="form-label small" for="r_from">Joined from</label><input class="form-control" type="date" id="r_from" name="joinedFrom"></div>
+  <div class="col-md-2"><label class="form-label small" for="r_to">Joined to</label><input class="form-control" type="date" id="r_to" name="joinedTo"></div>
+  <div class="col-md-1 d-grid"><button class="btn btn-primary" type="submit" title="Preview"><i class="bi bi-eye"></i></button></div>
+</form>
+<div class="d-flex justify-content-between align-items-center mb-2"><small class="text-muted" id="repCount"></small>
+  <button class="btn btn-success btn-sm" id="csvBtn" type="button"><i class="bi bi-filetype-csv"></i> Export CSV</button></div>
+<div class="table-responsive"><table class="table table-sm table-striped mb-0"><thead class="table-light"><tr><th>Employee ID</th><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Type</th><th>Joined</th><th>Status</th><th>Onboarding</th></tr></thead>
+<tbody id="repBody"></tbody></table></div>
+</div></div>
+<div class="card d-none" id="deptRepCard"><div class="card-header d-flex justify-content-between align-items-center">Department-wise report
+  <button class="btn btn-success btn-sm" id="deptCsvBtn" type="button"><i class="bi bi-filetype-csv"></i> Export CSV</button></div>
+  <div class="card-body p-0"><div class="table-responsive"><table class="table table-sm mb-0"><thead class="table-light"><tr><th>Department</th><th>Manager</th><th class="text-end">Total</th><th class="text-end">Active</th><th class="text-end">Inactive</th><th class="text-end">Onboarded</th><th class="text-end">In progress</th><th class="text-end">Docs pending</th></tr></thead>
+  <tbody id="deptRepBody"></tbody></table></div></div></div>
+
+    </div>
+  </main>
+</div>
+<div id="toasts" class="toast-container position-fixed top-0 end-0 p-3"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script type="module" src="/js/pages/reports.js"></script>
+</body>
+</html>

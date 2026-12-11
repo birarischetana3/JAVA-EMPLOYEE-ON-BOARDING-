@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employees · Employee Onboarding</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside id="sidebar"></aside>
+  <main class="app-main">
+    <header id="topbar"></header>
+    <div class="container-fluid p-3 p-lg-4">
+
+<div class="card mb-3"><div class="card-body">
+<form id="filterForm" class="row g-2 align-items-end">
+  <div class="col-md-3"><label class="form-label small" for="q">Search (name / ID / email)</label><input class="form-control" id="q" name="q" placeholder="e.g. EMP-2026-0003"></div>
+  <div class="col-md-2" id="deptCol"><label class="form-label small" for="departmentId">Department</label><select class="form-select" id="departmentId" name="departmentId"><option value="">All</option></select></div>
+  <div class="col-md-2"><label class="form-label small" for="status">Status</label><select class="form-select" id="status" name="status"><option value="">All</option><option>ACTIVE</option><option>INACTIVE</option></select></div>
+  <div class="col-md-2"><label class="form-label small" for="onboardingStatus">Onboarding</label><select class="form-select" id="onboardingStatus" name="onboardingStatus"><option value="">All</option><option value="IN_PROGRESS">In progress</option><option value="COMPLETED">Completed</option></select></div>
+  <div class="col-md-1"><label class="form-label small" for="joinedFrom">Joined from</label><input class="form-control" type="date" id="joinedFrom" name="joinedFrom"></div>
+  <div class="col-md-1"><label class="form-label small" for="joinedTo">Joined to</label><input class="form-control" type="date" id="joinedTo" name="joinedTo"></div>
+  <div class="col-md-1 d-grid"><button class="btn btn-primary" type="submit"><i class="bi bi-search"></i></button></div>
+</form></div></div>
+<div class="card"><div class="card-body p-0"><div class="table-responsive"><table class="table table-hover align-middle mb-0">
+  <thead class="table-light"><tr>
+    <th class="sortable" data-sort="employeeCode">Employee ID</th><th class="sortable" data-sort="fullName">Name</th>
+    <th>Department</th><th class="sortable" data-sort="designation">Designation</th><th class="sortable" data-sort="dateOfJoining">Joined</th>
+    <th>Status</th><th class="col-progress">Onboarding</th><th></th></tr></thead>
+  <tbody id="empBody"></tbody></table></div></div>
+  <div class="card-footer bg-white d-flex" id="pager"></div></div>
+
+    </div>
+  </main>
+</div>
+<div id="toasts" class="toast-container position-fixed top-0 end-0 p-3"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+<script type="module" src="/js/pages/employees.js"></script>
+</body>
+</html>
