@@ -1,8 +1,8 @@
-com/abinfotech/onboarding/TestLog.class
-com/abinfotech/onboarding/onboarding/OnboardingServiceTest.class
-com/abinfotech/onboarding/employee/EmployeeServiceTest.class
-com/abinfotech/onboarding/ApiIntegrationTest.class
-com/abinfotech/onboarding/document/DocumentValidatorTest.class
-com/abinfotech/onboarding/employee/EmployeeRepositoryTest.class
-com/abinfotech/onboarding/document/FileStorageServiceTest.class
-com/abinfotech/onboarding/report/CsvWriterTest.class
+com\abinfotech\onboarding\ApiIntegrationTest.class
+com\abinfotech\onboarding\report\CsvWriterTest.class
+com\abinfotech\onboarding\document\DocumentValidatorTest.class
+com\abinfotech\onboarding\onboarding\OnboardingServiceTest.class
+com\abinfotech\onboarding\TestLog.class
+com\abinfotech\onboarding\document\FileStorageServiceTest.class
+com\abinfotech\onboarding\employee\EmployeeRepositoryTest.class
+com\abinfotech\onboarding\employee\EmployeeServiceTest.class

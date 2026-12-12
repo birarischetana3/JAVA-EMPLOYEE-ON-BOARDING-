@@ -40,6 +40,33 @@ A full-stack HR application for registering employees, running a six-stage onboa
 
 ## 2. Run with MySQL
 
+### One-command setup (`setup.sh`)
+
+On Linux, WSL, or Windows using **Git Bash**:
+
+```bash
+./setup.sh                 # install, configure, test, build, run
+./setup.sh --skip-tests    # same, without ./mvnw test
+./setup.sh --skip-install  # never install anything; fail if JDK/MySQL missing
+./setup.sh --run-only      # later runs: reuse .env + jar, just start MySQL and the app
+SETUP_DEBUG=0 ./setup.sh   # hide the [DEBUG][...] lines
+```
+
+What it does:
+1. **JDK 25.** Uses `JAVA_HOME`, then `.tools/jdk`, then `java` on the PATH. If none is version 25 or newer, it downloads a portable Eclipse Temurin 25 into `.tools/jdk` and checks its SHA-256. No admin rights needed.
+2. **MySQL.** If MySQL is missing it installs it: `dnf install mysql-server` (Fedora/RHEL), `apt-get install mysql-server` (Ubuntu; MariaDB on plain Debian), `pacman -S mariadb` (Arch), or `winget install Oracle.MySQL` (Windows). Then it starts the service. On Windows, if MySQL has no service, the script runs it as a normal user process with its data in `.tools/mysql-data`, sets a random root password and keeps it in `.tools/mysql-admin.cnf`.
+3. **Database.** Creates `onboarding_db`, loads `database/schema.sql` only when the database has no tables, and creates the user `onboarding_app` with rights on `onboarding_db` only.
+4. **`.env`.** Generates the DB password and `JWT_SECRET`, asks for the first HR admin email and password, and writes `.env` with mode 600. To skip the prompts, set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` before running. If `.env` already exists, the script reuses it.
+5. **Test, build, run.** `./mvnw test`, then `./mvnw -DskipTests package`, then `java -jar target/onboarding-0.0.1-SNAPSHOT.jar`. On Windows the script calls `mvnw.cmd` instead of `./mvnw`, because the bash wrapper can fail there with `fail to move MAVEN_HOME`.
+
+Notes:
+- MySQL admin login is tried in this order: `.tools/mysql-admin.cnf`, `sudo mysql` (socket auth), `root` with no password, and finally a prompt for the root password. The password is passed in a temporary file with mode 600, never on the command line.
+- `.env` keeps `SEED_ADMIN_PASSWORD` in plain text. The app only uses it while no HR user exists, so you can remove it from `.env` after the first start.
+- On Windows the MySQL process started by the script keeps running after the app stops. Stop it in Task Manager (`mysqld.exe`) if needed.
+- Helper tests: `bash setup_test.sh` (38 checks, installs nothing).
+
+### Manual setup
+
 ```bash
 # 1. Create the schema (optional: Hibernate can also create tables with DDL_AUTO=update)
 mysql -u root -p < database/schema.sql
